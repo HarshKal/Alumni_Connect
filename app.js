@@ -4,6 +4,12 @@ const mongoose = require('mongoose');
 const User = require('./models/user');
 const path = require('path');
 
+app.set('view engine', 'ejs');
+app.set('views', path.join(__dirname, 'views'));
+
+app.use(express.urlencoded({ extended: true }));
+app.use(express.static(path.join(__dirname, "public")));
+
 const MONGO_URL = 'mongodb://localhost:27017/alumni_connect';
 
 main()
@@ -18,17 +24,19 @@ async function main() {
     await mongoose.connect(MONGO_URL);
 }
 
-app.set('view engine', 'ejs');
-app.set('views', path.join(__dirname, 'views'));
 
-app.get('/', (req, res) => {
-    res.send('Hello, World!');
-});
+const userRoutes = require("./routes/user");
+app.use("/", userRoutes);
 
-app.get('/users', async (req, res) => {
-    const allUsers= await User.find({});
-    res.render("users/index.ejs", {allUsers});
-});    
+
+// app.get('/', (req, res) => {
+//     res.send('Hello, World!');
+// });
+
+// app.get('/users', async (req, res) => {
+//     const allUsers= await User.find({});
+//     res.render("includes/index.ejs", {allUsers});
+// });    
 
 // app.get('/testUser', async (req, res) => {
 //     let sampleUser = new User({

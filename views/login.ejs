@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= role %> Login</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <%- include("includes/navbar") %>
+
+  <div class="form-container">
+    <h2><%= role.charAt(0).toUpperCase() + role.slice(1) %> Login</h2>
+
+    <form action="/login" method="POST">
+      <input type="hidden" name="role" value="<%= role %>" />
+
+      <label>Email</label>
+      <input type="email" name="email" placeholder="Enter email" required />
+
+      <label>Password</label>
+      <input type="password" name="password" placeholder="Enter password" required />
+
+      <button type="submit" class="btn">Login</button>
+    </form>
+  </div>
+
+  <%- include("includes/footer") %>
+</body>
+</html>
