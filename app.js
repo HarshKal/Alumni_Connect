@@ -3,6 +3,7 @@ const app = express();
 const mongoose = require('mongoose');
 const User = require('./models/user');
 const path = require('path');
+const session = require("express-session");
 
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
@@ -24,6 +25,11 @@ async function main() {
     await mongoose.connect(MONGO_URL);
 }
 
+app.use(session({
+  secret: "mysecretkey",
+  resave: false,
+  saveUninitialized: true,
+}));
 
 const userRoutes = require("./routes/user");
 app.use("/", userRoutes);

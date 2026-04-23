@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/css/common.css">
+  <link rel="stylesheet" href="/css/studentDashboard.css">
+
+  <!-- Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="header">
+    <div class="header-container">
+      <!-- Profile -->
+      <a href="/student/profile" class="profile-link">
+        <img src="<%= user.profileImage || '/images/default_profile.png' %>" class="profile-pic">
+      </a>
+
+      <!-- Search -->
+      <div class="search-container">
+        <i class="ri-search-line search-icon"></i>
+        <input type="text" id="alumniSearch" placeholder="Search alumni..." class="search-bar">
+      </div>
+
+      <!-- Notification -->
+      <div class="header-icons">
+        <a href="/notifications" class="notification-badge">
+          <i class="ri-notification-3-fill"></i>
+          <span class="badge-dot"></span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MAIN ================= -->
+  <main class="main-content">
+    <div class="feed-container">
+      <% alumni.forEach((person, index)=> { %>
+        <div class="card">
+          <!-- Card Header -->
+          <div class="card-header">
+            <div class="user-info">
+              <img src="<%= person.profileImage || '/images/default-profile.png' %>" class="card-img"
+                alt="<%= person.username %>">
+              <div class="user-details">
+                <h4>
+                  <%= person.username %>
+                </h4>
+                <p>
+                  <%= person.role || "Alumni" %>
+                </p>
+              </div>
+            </div>
+            <button class="know-more-btn" data-profile-img="<%= person.profileImage || '/images/default-profile.png' %>"
+              data-name="<%= person.username %>" data-role="<%= person.role || " Alumni" %>"
+              data-post-text="<%= (index===0) ? 'Just posted about vacancies in company' : (index===1)
+                ? 'Arranging a workshop in the institute'
+                : 'This session is a fantastic opportunity to gain insights into building career in ' + person.role
+                + '. Don\' t miss out!' %>"
+                data-post-img="/images/post<%= (index % 3) + 1 %>.png"
+                  onclick="handleKnowMore(this)">
+                  Know More
+            </button>
+          </div>
+
+          <!-- Post Content -->
+          <div class="card-body">
+            <p class="post-text">
+              <% if (index===0) { %>
+                Just posted about vacancies in company
+                <% } else if (index===1) { %>
+                  Arranging a workshop in the institute
+                  <% } else { %>
+                    This session is a fantastic opportunity to gain insights into building career in "<%= person.role %>
+                      ". Don't miss out!
+                      <% } %>
+            </p>
+
+            <div class="post-image-container">
+              <img src="/images/post<%= (index % 3) + 1 %>.png" class="post-image" alt="Post content">
+            </div>
+          </div>
+        </div>
+        <% }) %>
+    </div>
+  </main>
+
+  <!-- Know More Modal -->
+  <div id="knowMoreModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modalTitle">Profile Details</h2>
+        <i class="ri-close-line close-modal" onclick="closeModal()"></i>
+      </div>
+      <div class="modal-body">
+        <div class="modal-profile-info">
+          <img id="modalProfileImg" src="" alt="Profile">
+          <div>
+            <h3 id="modalName"></h3>
+            <p id="modalRole"></p>
+          </div>
+        </div>
+        <hr>
+        <div class="modal-post-details">
+          <p id="modalPostText"></p>
+          <img id="modalPostImg" src="" alt="Post Image">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="footer-nav">
+      <a href="/student/dashboard" class="footer-item active">
+        <i class="ri-home-5-fill"></i>
+        <p>Home</p>
+      </a>
+
+      <a href="/discussion" class="footer-item">
+        <i class="ri-discuss-line"></i>
+        <p>Discussion Forum</p>
+      </a>
+
+      <a href="/chat" class="footer-item">
+        <i class="ri-chat-3-line"></i>
+        <p>Chat</p>
+      </a>
+
+      <a href="/network" class="footer-item">
+        <i class="ri-team-line"></i>
+        <p>My Network</p>
+      </a>
+    </div>
+  </footer>
+
+  <!-- ================= SCRIPT ================= -->
+  <script>
+    // Search functionality
+    const searchInput = document.getElementById('alumniSearch');
+    const alumniCards = document.querySelectorAll('.card');
+
+    searchInput.addEventListener('input', (e) => {
+      const searchTerm = e.target.value.toLowerCase();
+
+      alumniCards.forEach(card => {
+        const username = card.querySelector('h4').innerText.toLowerCase();
+        const role = card.querySelector('.user-details p').innerText.toLowerCase();
+
+        if (username.includes(searchTerm) || role.includes(searchTerm)) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+
+    // Modal logic
+    const modal = document.getElementById('knowMoreModal');
+
+    function handleKnowMore(btn) {
+      const profileImg = btn.getAttribute('data-profile-img');
+      const name = btn.getAttribute('data-name');
+      const role = btn.getAttribute('data-role');
+      const postText = btn.getAttribute('data-post-text');
+      const postImg = btn.getAttribute('data-post-img');
+
+      document.getElementById('modalProfileImg').src = profileImg;
+      document.getElementById('modalName').innerText = name;
+      document.getElementById('modalRole').innerText = role;
+      document.getElementById('modalPostText').innerText = postText;
+      document.getElementById('modalPostImg').src = postImg;
+
+      modal.style.display = 'flex';
+    }
+
+    function closeModal() {
+      modal.style.display = 'none';
+    }
+
+    window.onclick = function (event) {
+      if (event.target == modal) {
+        closeModal();
+      }
+    }
+  </script>
+</body>
+
+</html>

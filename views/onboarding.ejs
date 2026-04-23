@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration</title>
+  <link rel="stylesheet" href="/css/onboarding.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <div class="onboarding-container">
+    <header class="onboarding-header">
+      <img src="/images/logo.png" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3135/3135810.png'"
+        alt="Logo">
+      <h2>Student Registration</h2>
+    </header>
+
+    <form id="onboardingForm" action="/student/onboarding" method="POST">
+      <!-- STEP 1: Personal Details -->
+      <div class="step-content active" id="step1">
+        <div class="section-title">
+          <span></span>
+          <h3>Personal Details</h3>
+        </div>
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" name="fullName" placeholder="Enter" value="<%= user.username %>" required>
+        </div>
+        <div class="form-group">
+          <label>Branch</label>
+          <input type="text" name="branch" placeholder="Enter" required>
+        </div>
+        <div class="form-group">
+          <label>Year</label>
+          <select name="year" required>
+            <option value="">Select Year</option>
+            <option value="FY">FY</option>
+            <option value="SY">SY</option>
+            <option value="TY">TY</option>
+            <option value="Final Year">Final Year</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" name="email" value="<%= user.email %>" readonly>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="text" name="phoneNumber" placeholder="Enter" required>
+        </div>
+      </div>
+
+      <!-- STEP 2: Career Path -->
+      <div class="step-content" id="step2">
+        <p class="branding-text">Alumni Association of Walchand Institute of Technology</p>
+        <div class="step-question">Which career path interests you most?</div>
+        <div class="interest-options-grid">
+          <label class="interest-option-small">
+            <input type="checkbox" name="careerPaths" value="Software Development" style="display:none">
+            Software Development
+          </label>
+          <label class="interest-option-small">
+            <input type="checkbox" name="careerPaths" value="Data Science / AI" style="display:none">
+            Data Science / AI
+          </label>
+          <label class="interest-option-small">
+            <input type="checkbox" name="careerPaths" value="Cybersecurity" style="display:none">
+            Cybersecurity
+          </label>
+          <label class="interest-option-small">
+            <input type="checkbox" name="careerPaths" value="UI/UX Design" style="display:none">
+            UI/UX Design
+          </label>
+          <label class="interest-option-small">
+            <input type="checkbox" name="careerPaths" value="Product Management" style="display:none">
+            Product Management
+          </label>
+          <label class="interest-option-small">
+            <input type="checkbox" name="careerPaths" value="Core Engineering" style="display:none">
+            Core Engineering
+          </label>
+          <label class="interest-option-small">
+            <input type="checkbox" name="careerPaths" value="Government Exams" style="display:none">
+            Government Exams
+          </label>
+          <label class="interest-option-small">
+            <input type="checkbox" name="careerPaths" value="MBA / Higher Studies" style="display:none">
+            MBA / Higher Studies
+          </label>
+          <label class="interest-option-small">
+            <input type="checkbox" name="careerPaths" value="Startup / Entrepreneurship" style="display:none">
+            Startup
+          </label>
+        </div>
+      </div>
+
+      <!-- STEP 3: Skills -->
+      <div class="step-content" id="step3">
+        <p class="branding-text">Alumni Association of Walchand Institute of Technology</p>
+        <div class="step-question">What skills are you currently learning?</div>
+        <div class="interest-options-grid">
+          <label class="interest-option-small">
+            <input type="checkbox" name="skills" value="DSA" style="display:none">
+            DSA
+          </label>
+          <label class="interest-option-small">
+            <input type="checkbox" name="skills" value="Web Development" style="display:none">
+            Web Development
+          </label>
+          <label class="interest-option-small">
+            <input type="checkbox" name="skills" value="App Development" style="display:none">
+            App Development
+          </label>
+          <label class="interest-option-small">
+            <input type="checkbox" name="skills" value="Python" style="display:none">
+            Python
+          </label>
+          <label class="interest-option-small">
+            <input type="checkbox" name="skills" value="Java" style="display:none">
+            Java
+          </label>
+          <label class="interest-option-small">
+            <input type="checkbox" name="skills" value="SQL" style="display:none">
+            SQL
+          </label>
+          <label class="interest-option-small">
+            <input type="checkbox" name="skills" value="Machine Learning" style="display:none">
+            ML
+          </label>
+          <label class="interest-option-small">
+            <input type="checkbox" name="skills" value="Communication Skills" style="display:none">
+            Communication
+          </label>
+          <label class="interest-option-small">
+            <input type="checkbox" name="skills" value="Resume Building" style="display:none">
+            Resume
+          </label>
+        </div>
+      </div>
+
+      <!-- STEP 4: Main Goal -->
+      <div class="step-content" id="step4">
+        <p class="branding-text">Alumni Association of Walchand Institute of Technology</p>
+        <div class="step-question">What do you need help with most?</div>
+        <div class="interest-options-grid">
+          <label class="interest-option-small">
+            <input type="checkbox" name="goals" value="Internship" style="display:none">
+            Internship
+          </label>
+          <label class="interest-option-small">
+            <input type="checkbox" name="goals" value="Placement Preparation" style="display:none">
+            Placement Prep
+          </label>
+          <label class="interest-option-small">
+            <input type="checkbox" name="goals" value="Resume Review" style="display:none">
+            Resume Review
+          </label>
+          <label class="interest-option-small">
+            <input type="checkbox" name="goals" value="Mentorship" style="display:none">
+            Mentorship
+          </label>
+          <label class="interest-option-small">
+            <input type="checkbox" name="goals" value="Networking" style="display:none">
+            Networking
+          </label>
+          <label class="interest-option-small">
+            <input type="checkbox" name="goals" value="Higher Studies Guidance" style="display:none">
+            Higher Studies
+          </label>
+          <label class="interest-option-small">
+            <input type="checkbox" name="goals" value="Freelancing" style="display:none">
+            Freelancing
+          </label>
+          <label class="interest-option-small">
+            <input type="checkbox" name="goals" value="Project Ideas" style="display:none">
+            Project Ideas
+          </label>
+        </div>
+      </div>
+
+      <div class="onboarding-footer">
+        <button type="button" class="back-btn" id="backBtn" style="visibility: hidden;">Back</button>
+        <div class="dots">
+          <div class="dot active"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+        <button type="button" class="next-btn" id="nextBtn">Proceed</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    let currentStep = 1;
+    const totalSteps = 4;
+    const nextBtn = document.getElementById('nextBtn');
+    const backBtn = document.getElementById('backBtn');
+    const dots = document.querySelectorAll('.dot');
+
+    function goToNextStep() {
+      if (currentStep < totalSteps) {
+        document.getElementById(`step${currentStep}`).classList.remove('active');
+        currentStep++;
+        document.getElementById(`step${currentStep}`).classList.add('active');
+        updateUI();
+      }
+    }
+
+    nextBtn.addEventListener('click', () => {
+      if (currentStep < totalSteps) {
+        goToNextStep();
+      } else {
+        document.getElementById('onboardingForm').submit();
+      }
+    });
+
+    backBtn.addEventListener('click', () => {
+      if (currentStep > 1) {
+        document.getElementById(`step${currentStep}`).classList.remove('active');
+        currentStep--;
+        document.getElementById(`step${currentStep}`).classList.add('active');
+        updateUI();
+      }
+    });
+
+    function updateUI() {
+      backBtn.style.visibility = currentStep === 1 ? 'hidden' : 'visible';
+      nextBtn.innerText = currentStep === totalSteps ? 'Submit' : (currentStep === 1 ? 'Proceed' : 'Next');
+
+      dots.forEach((dot, index) => {
+        dot.classList.toggle('active', index + 1 === currentStep);
+      });
+    }
+
+    // Initial UI update
+    updateUI();
+
+    // Toggle interest selection for small options
+    document.querySelectorAll('.interest-option-small').forEach(option => {
+      option.addEventListener('click', (e) => {
+        const checkbox = option.querySelector('input');
+        checkbox.checked = !checkbox.checked;
+        option.classList.toggle('selected', checkbox.checked);
+      });
+    });
+  </script>
+</body>
+
+</html>

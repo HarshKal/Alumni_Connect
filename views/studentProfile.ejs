@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>
+    <%= user.username %> | Profile
+  </title>
+  <link rel="stylesheet" href="/css/studentProfile.css">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+
+<body>
+
+  <div class="profile-container">
+    <!-- Header Card -->
+    <div class="profile-header-card">
+      <div class="cover-image-container">
+        <img
+          src="<%= user.profile && user.profile.coverImage || 'https://static.licdn.com/aero-v1/sc/h/55k1z8997gh8zwt9a504a9p6p' %>"
+          class="cover-img">
+        <div class="icon-btn" style="position: absolute; top: 20px; right: 20px; background: white;"
+          onclick="openModal('coverModal')">
+          <i class="ri-pencil-line"></i>
+        </div>
+      </div>
+
+      <div class="avatar-container">
+        <div class="profile-img-wrapper">
+          <img src="<%= user.profileImage || '/images/default_profile.png' %>" class="profile-img">
+          <div class="edit-overlay" style="width: 32px; height: 32px; bottom: 10px; right: 10px;"
+            onclick="openModal('profileImageModal')">
+          </div>
+        </div>
+      </div>
+
+      <div class="header-info">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; position: relative;">
+          <div style="flex: 1;">
+            <h1>
+              <%= user.username %>
+            </h1>
+            <p class="headline">
+              <%= user.interests.headline || (user.interests.year + ' at Walchand Institute of Technology' )
+                || 'Student at Walchand Institute of Technology' %>
+            </p>
+            <p class="location-info">
+              <%= user.interests.location || 'Solapur, Maharashtra, India' %> • <a href="#"
+                  style="color: var(--primary); text-decoration: none; font-weight: 600;">Contact info</a>
+            </p>
+          </div>
+          <div class="icon-btn" onclick="openModal('headerModal')" style="margin-top: -10px;">
+            <i class="ri-pencil-line"></i>
+          </div>
+        </div>
+
+        <!-- <div class="header-actions">
+          <button class="btn-primary-li">Open to</button>
+          <button class="btn-outline-li">Add profile section</button>
+          <button class="btn-outline-li" style="border-color: #666; color: #666;">More</button>
+        </div> -->
+      </div>
+    </div>
+
+    <!-- About Card -->
+    <div class="profile-card">
+      <div class="card-header">
+        <h2>About ✍️</h2>
+        <div class="action-icons">
+          <i class="ri-pencil-line icon-btn" onclick="openModal('aboutModal')"></i>
+        </div>
+      </div>
+      <div class="about-content">
+        <%= (user.profile && user.profile.bio) ? user.profile.bio
+          : 'Write a summary about your professional background, skills, and goals.' %>
+      </div>
+    </div>
+
+    <!-- Experience / Education Card -->
+    <div class="profile-card">
+      <div class="card-header">
+        <h2>Education Details 📚</h2>
+        <div class="action-icons">
+          <i class="ri-add-line icon-btn" onclick="openModal('educationModal')"></i>
+          <i class="ri-pencil-line icon-btn"></i>
+        </div>
+      </div>
+
+      <% if (user.profile && user.profile.education && user.profile.education.length> 0) { %>
+        <% user.profile.education.forEach(edu=> { %>
+          <div class="experience-item">
+            <div class="company-logo" style="color: var(--primary); font-weight: 800;">W</div>
+            <div class="exp-details">
+              <h3>Walchand Institute of Technology</h3>
+              <p>
+                <%= edu.level %> • <%= edu.field %>
+              </p>
+              <p class="sub">
+                <%= edu.year %>
+              </p>
+            </div>
+          </div>
+          <% }) %>
+            <% } else { %>
+              <div class="experience-item">
+                <div class="company-logo" style="color: var(--primary); font-weight: 800;">W</div>
+                <div class="exp-details">
+                  <h3>Walchand Institute of Technology</h3>
+                  <p>Bachelor of Technology - <%= user.interests.branch || 'Engineering' %>
+                  </p>
+                  <p class="sub">2021 - 2025</p>
+                </div>
+              </div>
+              <% } %>
+    </div>
+
+    <!-- Skills Card -->
+    <div class="profile-card">
+      <div class="card-header">
+        <h2>Skills 💡</h2>
+        <div class="action-icons">
+          <i class="ri-add-line icon-btn" onclick="openModal('skillsModal')"></i>
+          <i class="ri-pencil-line icon-btn"></i>
+        </div>
+      </div>
+      <div class="skills-list">
+        <% if (user.profile && user.profile.skills && user.profile.skills.length> 0) { %>
+          <% user.profile.skills.forEach(skill=> { %>
+            <div class="skill-item">
+              <%= skill %>
+            </div>
+            <% }) %>
+              <% } else { %>
+                <div class="skill-item">Software Development</div>
+                <div class="skill-item">Teamwork</div>
+                <% } %>
+      </div>
+    </div>
+
+    <!-- Projects Card -->
+    <div class="profile-card">
+      <div class="card-header">
+        <h2>Projects 💼</h2>
+        <div class="action-icons">
+          <i class="ri-add-line icon-btn" onclick="openModal('projectsModal')"></i>
+          <i class="ri-pencil-line icon-btn"></i>
+        </div>
+      </div>
+      <ul class="bullet-list-li">
+        <% if (user.profile && user.profile.projects && user.profile.projects.length> 0) { %>
+          <% user.profile.projects.forEach(project=> { %>
+            <li>
+              <div>
+                <strong style="display: block;">
+                  <%= project %>
+                </strong>
+                <span style="font-size: 0.85rem; color: var(--li-text-light);">Show project <i
+                    class="ri-external-link-line"></i></span>
+              </div>
+            </li>
+            <% }) %>
+              <% } else { %>
+                <li>Add your professional or academic projects</li>
+                <% } %>
+      </ul>
+    </div>
+
+    <!-- Hobbies Card (Restored) -->
+    <div class="profile-card">
+      <div class="card-header">
+        <h2>Hobbies</h2>
+        <div class="action-icons">
+          <i class="ri-add-line icon-btn" onclick="openModal('hobbiesModal')"></i>
+          <i class="ri-pencil-line icon-btn"></i>
+        </div>
+      </div>
+      <ul class="bullet-list-li">
+        <% if (user.profile && user.profile.hobbies && user.profile.hobbies.length> 0) { %>
+          <% user.profile.hobbies.forEach(hobby=> { %>
+            <li>
+              <%= hobby %>
+            </li>
+            <% }) %>
+              <% } else { %>
+                <li>Add your hobbies here</li>
+                <% } %>
+      </ul>
+    </div>
+
+    <!-- Posts & Images Card -->
+    <div class="profile-card">
+      <div class="card-header">
+        <h2>Posts & Images 📸</h2>
+        <div class="action-icons">
+          <i class="ri-add-line icon-btn" onclick="openModal('postModal')"></i>
+        </div>
+      </div>
+      <div class="posts-grid-li">
+        <% if (user.profile && user.profile.posts && user.profile.posts.length> 0) { %>
+          <% user.profile.posts.forEach((post, index)=> { %>
+            <div class="post-card-li">
+              <img src="<%= post.image %>" alt="Post">
+              <div class="post-content-li">
+                <p><strong>
+                    <%= post.caption %>
+                  </strong></p>
+                <button class="btn-know-more" data-image="<%= post.image %>" data-title="<%= post.caption %>"
+                  data-description="<%= post.description || '' %>" onclick="handleViewPost(this)">Know More</button>
+              </div>
+            </div>
+            <% }) %>
+              <% } else { %>
+                <p style="color: var(--li-text-light); font-size: 0.9rem;">Share certificates, project screenshots, or
+                  milestones.</p>
+                <% } %>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALS (LinkedIn Style) -->
+  <div id="viewPostModal" class="modal">
+    <div class="modal-content" style="max-width: 600px;">
+      <div class="modal-header-li">
+        <h2 id="viewPostTitle" style="margin:0;">Post Details</h2>
+        <i class="ri-close-line icon-btn" onclick="closeModal('viewPostModal')"></i>
+      </div>
+      <div class="modal-body">
+        <img id="viewPostImage" src=""
+          style="width: 100%; border-radius: 8px; margin-bottom: 15px; max-height: 400px; object-fit: contain; background: #f3f2ef;">
+        <div id="viewPostDescription"
+          style="font-size: 1rem; line-height: 1.6; color: var(--li-text); white-space: pre-wrap;"></div>
+      </div>
+    </div>
+  </div>
+  <div id="headerModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header-li">
+        <h2 style="margin:0;">Edit intro</h2>
+        <i class="ri-close-line icon-btn" onclick="closeModal('headerModal')"></i>
+      </div>
+      <form action="/student/profile/update-header" method="POST">
+        <div class="modal-body">
+          <div style="margin-bottom: 15px;">
+            <label style="display:block; font-weight:600; font-size:0.9rem; margin-bottom:5px;">Full Name</label>
+            <input type="text" name="username" value="<%= user.username %>"
+              style="width:100%; padding:10px; border:1px solid var(--li-border); border-radius:4px;" required>
+          </div>
+          <div style="margin-bottom: 15px;">
+            <label style="display:block; font-weight:600; font-size:0.9rem; margin-bottom:5px;">Headline</label>
+            <input type="text" name="headline"
+              value="<%= user.interests.headline || (user.interests.year + ' at Walchand Institute of Technology') %>"
+              style="width:100%; padding:10px; border:1px solid var(--li-border); border-radius:4px;" required>
+          </div>
+          <div style="margin-bottom: 15px;">
+            <label style="display:block; font-weight:600; font-size:0.9rem; margin-bottom:5px;">Location</label>
+            <input type="text" name="location" value="<%= user.interests.location || 'Solapur, Maharashtra, India' %>"
+              style="width:100%; padding:10px; border:1px solid var(--li-border); border-radius:4px;" required>
+          </div>
+        </div>
+        <div class="modal-footer-li">
+          <button type="submit" class="btn-save-li">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="aboutModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header-li">
+        <h2 style="margin:0;">Edit about</h2>
+        <i class="ri-close-line icon-btn" onclick="closeModal('aboutModal')"></i>
+      </div>
+      <form action="/student/profile/update-bio" method="POST">
+        <div class="modal-body">
+          <p style="font-size: 0.85rem; color: var(--li-text-light); margin-bottom: 10px;">You can write about your
+            years of experience, industry, or skills. People also talk about their achievements or previous job
+            experiences.</p>
+          <textarea name="bio" rows="10"
+            style="width:100%; padding:10px; border:1px solid var(--li-border); border-radius:4px; font-family:inherit;"><%= (user.profile && user.profile.bio) ? user.profile.bio : '' %></textarea>
+        </div>
+        <div class="modal-footer-li">
+          <button type="submit" class="btn-save-li">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="skillsModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header-li">
+        <h2 style="margin:0;">Add skill</h2>
+        <i class="ri-close-line icon-btn" onclick="closeModal('skillsModal')"></i>
+      </div>
+      <form action="/student/profile/add-skill" method="POST">
+        <div class="modal-body">
+          <input type="text" name="skill" placeholder="Skill (ex: Project Management)"
+            style="width:100%; padding:12px; border:1px solid var(--li-border); border-radius:4px;" required>
+        </div>
+        <div class="modal-footer-li">
+          <button type="submit" class="btn-save-li">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="postModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header-li">
+        <h2 style="margin:0;">Add media</h2>
+        <i class="ri-close-line icon-btn" onclick="closeModal('postModal')"></i>
+      </div>
+      <form action="/student/profile/add-post" method="POST">
+        <div class="modal-body">
+          <div style="margin-bottom: 15px;">
+            <label style="display:block; font-weight:600; font-size:0.9rem; margin-bottom:5px;">Media URL</label>
+            <input type="text" name="image" placeholder="Link to image or document"
+              style="width:100%; padding:10px; border:1px solid var(--li-border); border-radius:4px;" required>
+          </div>
+          <div>
+            <label style="display:block; font-weight:600; font-size:0.9rem; margin-bottom:5px;">Title / Caption</label>
+            <input type="text" name="caption" placeholder="Ex: AWS Certified Cloud Practitioner"
+              style="width:100%; padding:10px; border:1px solid var(--li-border); border-radius:4px; margin-bottom: 15px;"
+              required>
+          </div>
+          <div>
+            <label style="display:block; font-weight:600; font-size:0.9rem; margin-bottom:5px;">Description</label>
+            <textarea name="description" placeholder="Provide more details about this achievement..."
+              style="width:100%; padding:10px; border:1px solid var(--li-border); border-radius:4px; font-family: inherit; height: 100px; resize: none;"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer-li">
+          <button type="submit" class="btn-save-li">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function handleViewPost(btn) {
+      const image = btn.getAttribute('data-image');
+      const title = btn.getAttribute('data-title');
+      const description = btn.getAttribute('data-description');
+      showPostDetails(image, title, description);
+    }
+
+    function showPostDetails(image, title, description) {
+      document.getElementById('viewPostImage').src = image;
+      document.getElementById('viewPostTitle').innerText = title;
+      document.getElementById('viewPostDescription').innerText = description || 'No description provided.';
+      openModal('viewPostModal');
+    }
+
+    function openModal(id) {
+      document.getElementById(id).style.display = 'flex';
+    }
+    function closeModal(id) {
+      document.getElementById(id).style.display = 'none';
+    }
+    window.onclick = function (event) {
+      if (event.target.className === 'modal') {
+        event.target.style.display = 'none';
+      }
+    }
+  </script>
+</body>
+
+</html>

@@ -36,6 +36,44 @@ const userSchema = new Schema(
       type: Boolean,
       default: false,
     },
+    
+    isProfileComplete: {
+      type: Boolean,
+      default: false,
+    },
+
+    interests: {
+      branch: String,
+      year: String,
+      phoneNumber: String,
+      careerPaths: [String],
+      skills: [String],
+      goals: [String],
+      headline: { type: String, default: "" },
+      location: { type: String, default: "" }
+    },
+
+    profile: {
+      bio: { type: String, default: "" },
+      coverImage: { type: String, default: "" },
+      education: [
+        {
+          level: String, // e.g., Graduation
+          field: String, // e.g., Electronics And telecommunication
+          year: String
+        }
+      ],
+      skills: [String],
+      certificates: [String],
+      projects: [String],
+      hobbies: [String],
+      posts: [{
+        image: String,
+        caption: String,
+        description: String,
+        createdAt: { type: Date, default: Date.now }
+      }]
+    }
   },
   { timestamps: true }
 );

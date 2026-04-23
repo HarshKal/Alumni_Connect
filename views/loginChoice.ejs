@@ -2,22 +2,75 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Choose Login</title>
-  <link rel="stylesheet" href="/css/style.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Choose Login | Alumni Connect</title>
+  <link rel="stylesheet" href="/css/loginChoice.css" />
 </head>
 <body>
-  <%- include("includes/navbar") %>
 
-  <div class="container">
-    <h2>Select Login Type</h2>
-
-    <div class="role-buttons">
-      <a href="/login/student" class="btn">Login as Student</a>
-      <a href="/login/alumni" class="btn secondary">Login as Alumni</a>
+  <!-- Desktop Topbar -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span class="contact-text">Contact us: 9217123454</span>
+      <div class="topbar-links">
+        <a href="/">Home</a>
+        <a href="#">News & Updates</a>
+        <a href="#">About Us</a>
+      </div>
     </div>
   </div>
 
-  <%- include("includes/footer") %>
+  <!-- Mobile Navbar -->
+  <div class="mobile-nav">
+    <div class="container mobile-nav-inner">
+      <h2>Alumni Connect</h2>
+      <a class="btn btn-sm" href="/">Home</a>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="choice-hero">
+    <div class="container hero-content">
+      <h1>Choose Your Login Type</h1>
+      <p>Select how you want to continue with Alumni Connect</p>
+    </div>
+  </section>
+
+  <!-- Login Cards -->
+  <section class="choice-section">
+    <div class="container">
+      <div class="choice-grid">
+
+        <!-- Student -->
+        <div class="choice-card">
+          <img src="https://img.icons8.com/fluency/96/student-male.png" alt="Student">
+          <h2>Student Login</h2>
+          <p>Access mentorship, events, opportunities, and alumni support.</p>
+          <a href="/login/student" class="btn">Login as Student</a>
+        </div>
+
+        <!-- Alumni -->
+        <div class="choice-card">
+          <img src="https://img.icons8.com/fluency/96/user-group-man-man.png" alt="Alumni">
+          <h2>Alumni Login</h2>
+          <p>Reconnect with your college, mentor students, and explore events.</p>
+          <a href="/login/alumni" class="btn">Login as Alumni</a>
+        </div>
+
+      </div>
+
+      <div class="back-home">
+        <a href="/" class="btn btn-outline">← Back to Home</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 Alumni Connect. All rights reserved.</p>
+    </div>
+  </footer>
+
 </body>
 </html>

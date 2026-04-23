@@ -2,29 +2,89 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title><%= role %> Login</title>
-  <link rel="stylesheet" href="/css/style.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title><%= role.charAt(0).toUpperCase() + role.slice(1) %> Login | Alumni Connect</title>
+  <link rel="stylesheet" href="/css/login.css" />
 </head>
 <body>
-  <%- include("includes/navbar") %>
 
-  <div class="form-container">
-    <h2><%= role.charAt(0).toUpperCase() + role.slice(1) %> Login</h2>
-
-    <form action="/login" method="POST">
-      <input type="hidden" name="role" value="<%= role %>" />
-
-      <label>Email</label>
-      <input type="email" name="email" placeholder="Enter email" required />
-
-      <label>Password</label>
-      <input type="password" name="password" placeholder="Enter password" required />
-
-      <button type="submit" class="btn">Login</button>
-    </form>
+  <!-- Desktop Topbar -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span class="contact-text">Contact us: 9217123454</span>
+      <div class="topbar-links">
+        <a href="/">Home</a>
+        <a href="/login-choice">Login Choice</a>
+      </div>
+    </div>
   </div>
 
-  <%- include("includes/footer") %>
+  <!-- Mobile Navbar -->
+  <div class="mobile-nav">
+    <div class="container mobile-nav-inner">
+      <h2>Alumni Connect</h2>
+      <a class="btn btn-sm" href="/">Home</a>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <section class="login-hero">
+    <div class="container">
+      <h1><%= role.charAt(0).toUpperCase() + role.slice(1) %> Login</h1>
+      <p>Login to continue to Alumni Connect</p>
+    </div>
+  </section>
+
+  <!-- Login Form Section -->
+  <section class="login-section">
+    <div class="container login-wrapper">
+      <div class="login-card">
+        <h2>Welcome Back</h2>
+        <p class="subtext">Please enter your details below</p>
+
+        <form action="/login" method="POST">
+          <input type="hidden" name="role" value="<%= role %>">
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input 
+              type="email" 
+              id="email"
+              name="email" 
+              placeholder="Enter your email" 
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input 
+              type="password" 
+              id="password"
+              name="password" 
+              placeholder="Enter your password" 
+              required
+            >
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn">Login</button>
+          </div>
+        </form>
+
+        <div class="extra-links">
+          <p>Want to choose again? <a href="/login-choice">Go back</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 Alumni Connect | Built for college project</p>
+    </div>
+  </footer>
+
 </body>
 </html>

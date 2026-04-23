@@ -1,0 +1,398 @@
+:root {
+  --primary: #2f2f7f;         /* dark blue */
+  --primary-light: #4b4bb7;   /* lighter blue */
+  --secondary: #7b7be0;
+  --light: #efefef;           /* soft grey background */
+  --dark: #222;
+  --muted: #6b7280;
+  --border: #d5d5d5;
+  --white: #ffffff;
+  --topbar: #2b2b2f;
+  --footer: #111827;
+  --shadow: 0 10px 28px rgba(0, 0, 0, 0.10);
+  --input-bg: #fafafa;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--dark);
+  background: var(--light);
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  width: min(1200px, 92%);
+  margin: 0 auto;
+}
+
+/* =========================
+   TOPBAR (Desktop)
+========================= */
+.topbar {
+  background: var(--topbar);
+  color: #fff;
+  padding: 10px 0;
+}
+
+.topbar-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.topbar-links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.topbar-links a {
+  font-size: 0.95rem;
+  transition: 0.2s ease;
+}
+
+.topbar-links a:hover {
+  opacity: 0.85;
+}
+
+/* =========================
+   MOBILE NAV
+========================= */
+.mobile-nav {
+  display: none;
+  background: var(--topbar);
+  color: #fff;
+  padding: 14px 0;
+}
+
+.mobile-nav-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.mobile-nav h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+.btn {
+  background: var(--primary);
+  color: #fff;
+  padding: 12px 22px;
+  border-radius: 8px;
+  display: inline-block;
+  font-weight: 600;
+  transition: 0.25s ease;
+  border: none;
+  cursor: pointer;
+  text-align: center;
+}
+
+.btn:hover {
+  background: var(--primary-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.btn-sm {
+  padding: 8px 14px;
+  font-size: 0.9rem;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--primary);
+  border: 1px solid var(--primary);
+  padding: 10px 18px;
+  border-radius: 8px;
+  display: inline-block;
+  font-weight: 600;
+  transition: 0.25s ease;
+}
+
+.btn-outline:hover {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* =========================
+   HERO
+========================= */
+.login-hero {
+  background: linear-gradient(135deg, #2f2f7f 0%, #4b4bb7 50%, #7b7be0 100%);
+  color: #fff;
+  text-align: center;
+  padding: 65px 0;
+}
+
+.login-hero h1 {
+  font-size: clamp(2rem, 5vw, 3.3rem);
+  margin-bottom: 10px;
+}
+
+.login-hero p {
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  opacity: 0.95;
+}
+
+/* =========================
+   LOGIN SECTION
+========================= */
+.login-section {
+  padding: 70px 0;
+}
+
+.login-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 500px;
+  background: #fafafa;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 38px 30px;
+  box-shadow: var(--shadow);
+}
+
+.login-card h2 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 10px;
+  color: var(--primary);
+}
+
+.login-card .subtext {
+  text-align: center;
+  color: var(--muted);
+  margin-bottom: 28px;
+  font-size: 0.98rem;
+}
+
+/* =========================
+   FORM
+========================= */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+  color: var(--dark);
+}
+
+.form-group input {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--input-bg);
+  font-size: 0.96rem;
+  transition: 0.2s ease;
+  outline: none;
+}
+
+.form-group input:focus {
+  border-color: var(--primary);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(47, 47, 127, 0.10);
+}
+
+.form-actions {
+  margin-top: 10px;
+}
+
+.form-actions .btn {
+  width: 100%;
+  padding: 13px;
+  font-size: 1rem;
+}
+
+.extra-links {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.extra-links a {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.extra-links a:hover {
+  text-decoration: underline;
+}
+
+/* =========================
+   FOOTER
+========================= */
+.footer {
+  background: var(--footer);
+  color: #fff;
+  text-align: center;
+  padding: 22px 0;
+  font-size: 0.95rem;
+  margin-top: 40px;
+}
+
+/* =========================
+   TABLET
+========================= */
+@media (max-width: 992px) {
+  .login-card {
+    max-width: 520px;
+  }
+}
+
+/* =========================
+   MOBILE
+========================= */
+@media (max-width: 768px) {
+  .topbar {
+    display: none;
+  }
+
+  .mobile-nav {
+    display: block;
+  }
+
+  .login-hero {
+    padding: 50px 0;
+  }
+
+  .login-hero h1 {
+    font-size: 2rem;
+  }
+
+  .login-hero p {
+    font-size: 0.95rem;
+  }
+
+  .login-section {
+    padding: 45px 0;
+  }
+
+  .login-card {
+    padding: 30px 22px;
+    border-radius: 18px;
+  }
+
+  .login-card h2 {
+    font-size: 1.7rem;
+  }
+
+  .login-card .subtext {
+    font-size: 0.92rem;
+    margin-bottom: 24px;
+  }
+
+  .form-group input {
+    padding: 12px 13px;
+    font-size: 0.92rem;
+  }
+
+  .form-actions .btn {
+    padding: 12px;
+    font-size: 0.95rem;
+  }
+}
+
+/* =========================
+   SMALL MOBILE
+========================= */
+@media (max-width: 480px) {
+  .container {
+    width: 94%;
+  }
+
+  .mobile-nav h2 {
+    font-size: 1rem;
+  }
+
+  .login-hero {
+    padding: 42px 0;
+  }
+
+  .login-hero h1 {
+    font-size: 1.7rem;
+  }
+
+  .login-hero p {
+    font-size: 0.88rem;
+  }
+
+  .login-card {
+    padding: 24px 16px;
+    border-radius: 16px;
+  }
+
+  .login-card h2 {
+    font-size: 1.5rem;
+  }
+
+  .login-card .subtext {
+    font-size: 0.85rem;
+  }
+
+  .form-group label {
+    font-size: 0.88rem;
+  }
+
+  .form-group input {
+    padding: 11px 12px;
+    font-size: 0.88rem;
+    border-radius: 9px;
+  }
+
+  .form-actions .btn {
+    padding: 11px;
+    font-size: 0.9rem;
+  }
+
+  .extra-links {
+    font-size: 0.84rem;
+  }
+
+  .btn {
+    padding: 10px 16px;
+    font-size: 0.88rem;
+  }
+
+  .btn-sm {
+    padding: 7px 11px;
+    font-size: 0.8rem;
+  }
+
+  .footer {
+    font-size: 0.82rem;
+    padding: 18px 0;
+  }
+}

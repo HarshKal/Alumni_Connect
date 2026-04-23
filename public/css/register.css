@@ -1,0 +1,43 @@
+/* public/css/register.css */
+.register-section {
+  padding: 60px 0;
+}
+
+.register-card {
+  max-width: 500px;
+  margin: auto;
+  background: #fafafa;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.register-card h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: var(--primary);
+}
+
+/* Form */
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  font-weight: 600;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  margin-top: 5px;
+  background: var(--input-bg);
+}
+
+.form-group input:focus {
+  border-color: var(--primary);
+  outline: none;
+}

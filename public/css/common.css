@@ -1,0 +1,73 @@
+/* public/css/common.css */
+:root {
+  --primary: #2f2f7f;
+  --primary-light: #4b4bb7;
+  --light: #efefef;
+  --dark: #222;
+  --muted: #6b7280;
+  --border: #d5d5d5;
+  --topbar: #2b2b2f;
+  --footer: #111827;
+  --shadow: 0 10px 28px rgba(0, 0, 0, 0.10);
+  --input-bg: #fafafa;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--light);
+  color: var(--dark);
+}
+
+/* Container */
+.container {
+  width: min(1200px, 92%);
+  margin: auto;
+}
+
+/* Buttons */
+.btn {
+  background: var(--primary);
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.btn:hover {
+  background: var(--primary-light);
+}
+
+/* Navbar */
+.topbar {
+  background: var(--topbar);
+  color: white;
+  padding: 10px 0;
+}
+
+.topbar-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.topbar a {
+  color: white;
+  margin-left: 15px;
+}
+
+/* Footer */
+.footer {
+  background: var(--footer);
+  color: white;
+  text-align: center;
+  padding: 20px 0;
+  margin-top: 40px;
+}
